@@ -17,7 +17,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Build with repo2docker
-        run: python3.13 -m repo2docker --user-id 1000 --user-name jovyan --engine podman --image-name issue:${{ inputs.issue_branch }} --no-run --ref ${{ inputs.issue_branch }}   https://github.com/${GITHUB_REPOSITORY}
+        run: python -m repo2docker --user-id 1000 --user-name jovyan --engine podman --image-name issue:${{ inputs.issue_branch }} --no-run --ref ${{ inputs.issue_branch }}   https://github.com/${GITHUB_REPOSITORY}
       - name: Authenticate with registry
         run: echo ${{ secrets.GITHUB_TOKEN }} | podman login ghcr.io -u $GITHUB_ACTOR --password-stdin
       - name: Push to registry
