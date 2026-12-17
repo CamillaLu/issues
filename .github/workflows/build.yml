@@ -23,4 +23,4 @@ jobs:
       - name: Authenticate with registry
         run: echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u $GITHUB_ACTOR --password-stdin
       - name: Push to registry
-        run: docker push issue:${{ inputs.issue_branch }} ghcr.io/${GITHUB_REPOSITORY,,}/issue:${{ inputs.issue_branch }}
+        run: docker push ghcr.io/${GITHUB_REPOSITORY,,}/issue:${{ inputs.issue_branch }}
